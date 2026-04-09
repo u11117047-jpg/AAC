@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=no">
+<title>AAC 溝通輔具系統</title>
+<style>
+  /* 全局基礎設定 */
+  body {
+    font-family: 'PingFang TC', '微軟正黑體', sans-serif;
+    background-color: #FAFAFA;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  /* 主內容容器 */
+  .app-container {
+    width: 100%;
+    max-width: 900px;
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 30px 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  }
+
+  /* 標題與引導語 */
+  .header-title {
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+
+  /* 類別區塊 */
+  .category-section {
+    margin-bottom: 28px;
+  }
+
+  /* 類別標題 (加上側邊飾條) */
+  .category-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 12px;
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .title-person { border-left: 4px solid #FACC15; }
+  .title-body { border-left: 4px solid #38BDF8; }
+  .title-feeling { border-left: 4px solid #FB7185; }
+  .title-action { border-left: 4px solid #4ADE80; }
+
+  /* 按鈕網格容器 */
+  .btn-container {
+    display: grid;
+    /* 手機版預設一排 3 個 */
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  /* 平板與桌面版：自動適應寬度排列 */
+  @media (min-width: 600px) {
+    .btn-container {
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    }
+  }
+
+  /* 按鈕精緻化設定 */
+  .btn {
+    aspect-ratio: 1 / 0.8;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+  }
+
+  /* 按鈕點擊時的下壓微動畫 */
+  .btn:active {
+    transform: scale(0.95) translateY(2px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* --- 柔和粉彩配色 --- */
+  .cat-person { background-color: #FEF9C3; } /* 柔黃 */
+  .cat-body { background-color: #E0F2FE; }   /* 柔藍 */
+  .cat-feeling { background-color: #FFE4E6; }/* 柔粉 */
+  .cat-action { background-color: #DCFCE7; } /* 柔綠 */
+
+  .small-text { font-size: 1.2rem; }
+
+  /* --- 專屬頁尾設定 --- */
+  .footer {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px dashed #E5E7EB;
+    text-align: center;
+    color: #717F93;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  
+  .footer .highlight {
+    color: #2c3e50;
+    font-weight: bold;
+  }
+
+  .footer .contact-box {
+    margin-top: 15px;
+    background-color: #F3F4F6;
+    padding: 12px;
+    border-radius: 12px;
+    display: inline-block;
+  }
+
+  .footer a {
+    color: #3B82F6;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  
+  <h1 class="header-title">溝通輔具畫板</h1>
+
+  <!-- 1. 人物類 -->
+  <div class="category-section">
+    <div class="category-title title-person">呼叫對象</div>
+    <div class="btn-container">
+      <div class="btn cat-person" onclick="speak('我')">我</div>
+      <div class="btn cat-person" onclick="speak('醫生')">醫生</div>
+      <div class="btn cat-person" onclick="speak('護理師')">護理師</div>
+    </div>
+  </div>
+
+  <!-- 2. 身體部位 -->
+  <div class="category-section">
+    <div class="category-title title-body">身體部位</div>
+    <div class="btn-container">
+      <div class="btn cat-body" onclick="speak('頭')">頭</div>
+      <div class="btn cat-body" onclick="speak('喉嚨')">喉嚨</div>
+      <div class="btn cat-body" onclick="speak('胸部')">胸部</div>
+      <div class="btn cat-body" onclick="speak('肚子')">肚子</div>
+      <div class="btn cat-body" onclick="speak('背')">背</div>
+      <div class="btn cat-body" onclick="speak('手')">手</div>
+      <div class="btn cat-body" onclick="speak('腳')">腳</div>
+    </div>
+  </div>
+
+  <!-- 3. 感覺與症狀 -->
+  <div class="category-section">
+    <div class="category-title title-feeling">感覺與症狀</div>
+    <div class="btn-container">
+      <div class="btn cat-feeling" onclick="speak('痛')">痛</div>
+      <div class="btn cat-feeling" onclick="speak('癢')">癢</div>
+      <div class="btn cat-feeling" onclick="speak('酸')">酸</div>
+      <div class="btn cat-feeling" onclick="speak('脹')">脹</div>
+      <div class="btn cat-feeling" onclick="speak('喘')">喘</div>
+      <div class="btn cat-feeling" onclick="speak('痰')">痰</div>
+      <div class="btn cat-feeling" onclick="speak('暈')">暈</div>
+      <div class="btn cat-feeling" onclick="speak('冷')">冷</div>
+      <div class="btn cat-feeling" onclick="speak('熱')">熱</div>
+      <div class="btn cat-feeling" onclick="speak('乾')">乾</div>
+      <div class="btn cat-feeling" onclick="speak('餓')">餓</div>
+      <div class="btn cat-feeling" onclick="speak('渴')">渴</div>
+    </div>
+  </div>
+
+  <!-- 4. 狀態與需求 -->
+  <div class="category-section">
+    <div class="category-title title-action">狀態與需求</div>
+    <div class="btn-container">
+      <div class="btn cat-action" onclick="speak('舒服')">舒服</div>
+      <div class="btn cat-action small-text" onclick="speak('不舒服')">不舒服</div>
+      <div class="btn cat-action" onclick="speak('大便')">大便</div>
+      <div class="btn cat-action" onclick="speak('睡覺')">睡覺</div>
+      <div class="btn cat-action" onclick="speak('翻身')">翻身</div>
+    </div>
+  </div>
+
+  <!-- 頁尾與聯絡資訊 -->
+  <div class="footer">
+    <div>製作時間：2026年4月</div>
+    <div>製作者：<span class="highlight">妮妮</span></div>
+    <div>更新時間：2026年4月9日</div>
+    <div class="contact-box">
+      💡 <b>需要客製化溝通輔具設計嗎？</b><br>
+      歡迎與我聯絡：<a href="mailto:Su0212635@gmail.com">Su0212635@gmail.com</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel(); // 避免語音重疊
+      const msg = new SpeechSynthesisUtterance(text);
+      msg.lang = 'zh-TW';
+      msg.rate = 0.95; // 語速調整，聽起來比較溫和自然
+      window.speechSynthesis.speak(msg);
+    }
+  }
+</script>
+
+</body>
+</html>
